@@ -1,0 +1,25 @@
+{
+  "name": "recordist-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bring a Recordist meeting into an Obsidian vault as a note.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.config.mjs",
+    "lint": "eslint .",
+    "test": "npm run build && vitest run"
+  },
+  "devDependencies": {
+    "@types/commonmark": "^0.27.10",
+    "@types/node": "^22.20.8",
+    "commonmark": "^0.31.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
