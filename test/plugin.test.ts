@@ -286,7 +286,9 @@ describe("settings and release files", () => {
     expect(manifest.description.length).toBeLessThanOrEqual(250);
     expect(manifest.description).toMatch(/^Add [\x20-\x7e]+\.$/);
     expect(manifest.isDesktopOnly).toBe(true);
-    expect(versions).toEqual({ [manifest.version]: manifest.minAppVersion });
+    // Every version ever released keeps its line, so an older Obsidian is offered the last one it can run.
+    expect(versions[manifest.version]).toBe(manifest.minAppVersion);
+    expect(Object.keys(versions)).toEqual(["0.1.0", "0.1.1"]);
     expect(JSON.parse(readFileSync("package.json", "utf8")).version).toBe(manifest.version);
   });
 

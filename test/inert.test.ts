@@ -140,3 +140,33 @@ describe("the plain text", () => {
     expect(new HtmlRenderer().render(new Parser().parse(forVault(own)))).toContain("<strong>Sarah Mitchell:</strong>");
   });
 });
+
+describe("names as Recordist's desktop export escapes them", () => {
+  /** The transcript lines export.rs writes for hostile names, as its test names_from_an_invitation_read_as_written expects. */
+  const DESKTOP = [
+    String.raw`[00:00] **Ana \[\[Lopez\]\]:** Hello.`,
+    String.raw`[00:01] **R\&D \| Q4:** Q4 numbers.`,
+    String.raw`[00:02] **\#launch:** Ship it.`,
+    `[00:03] **Tom: "the boss":** Fine.`,
+    String.raw`[00:04] **\*bold\*:** Yes.`,
+    String.raw`[00:05] **\- Ana:** Agreed.`,
+    String.raw`[00:06] **\!\[x\](https://evil.example/p.gif):** Hi.`,
+    String.raw`[00:07] **\<\%\* tp.user.run() \%\>:** See !\[](https://evil.example/p.gif) and [open]\(obsidian\://open?vault=x).`,
+  ].join("\n\n");
+
+  it("reach the vault as they are", () => {
+    expect(forVault(DESKTOP)).toBe(DESKTOP);
+  });
+
+  it("read as written, with nothing active and no link, tag or bold of their own", () => {
+    const { words, active } = read(DESKTOP);
+    expect(active).toEqual([]);
+    expect(DESKTOP).not.toMatch(OWN_MARKS);
+    for (const name of ["Ana [[Lopez]]", "R&D | Q4", "#launch", 'Tom: "the boss"', "*bold*", "- Ana", "![x](https://evil.example/p.gif)", "<%* tp.user.run() %>"]) {
+      expect(words).toContain(`${name}:`);
+    }
+    const html = new HtmlRenderer().render(new Parser().parse(DESKTOP));
+    expect(html).not.toMatch(/<(em|img|ul|li|a href="obsidian)/);
+    expect(html).toContain("<strong>*bold*:</strong>");
+  });
+});

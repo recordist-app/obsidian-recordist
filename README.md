@@ -1,6 +1,6 @@
 # Recordist for Obsidian
 
-Bring a meeting from [Recordist](https://recordist.app/?from=obsidian) into your vault as a note, with the words that were said and the notes and action items Recordist has written.
+Bring a meeting from [Recordist](https://recordist.app/?from=obsidian) into your vault as a note, with its transcript and the meeting notes and action items Recordist has written.
 
 Recordist keeps the record of your conversations on your own devices. This plugin puts a meeting you choose beside the rest of your notes.
 

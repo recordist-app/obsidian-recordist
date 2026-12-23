@@ -1,9 +1,9 @@
 {
   "id": "recordist",
   "name": "Recordist",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.13.2",
-  "description": "Add your Recordist meetings to your vault as Markdown notes, with the notes, the action items and the words said. Requires the Recordist desktop app.",
+  "description": "Add your Recordist meeting notes, action items and transcripts to your vault as Markdown. Requires the Recordist desktop app.",
   "author": "Recordist",
   "authorUrl": "https://recordist.app",
   "isDesktopOnly": true

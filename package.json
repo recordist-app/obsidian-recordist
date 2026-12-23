@@ -1,6 +1,6 @@
 {
   "name": "recordist-obsidian",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Bring a Recordist meeting into an Obsidian vault as a note.",
   "license": "MIT",
